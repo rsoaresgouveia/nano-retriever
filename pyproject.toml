@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nano-retriever"
+version = "0.2.0"
+description = "A tiny, dependency-free text retrieval library and CLI (TF-IDF + cosine similarity)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rodrigo" }]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+nano-retriever = "nano_retriever.cli:main"
+
+[tool.setuptools]
+packages = ["nano_retriever"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
