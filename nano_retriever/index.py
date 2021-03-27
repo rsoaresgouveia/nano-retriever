@@ -18,16 +18,9 @@ class SearchResult:
 
 
 def _cosine(a: dict[str, float], b: dict[str, float]) -> float:
-    if not a or not b:
-        return 0.0
-    # Iterate the smaller vector for the dot product.
-    if len(a) > len(b):
-        a, b = b, a
     dot = sum(value * b.get(term, 0.0) for term, value in a.items())
     norm_a = math.sqrt(sum(v * v for v in a.values()))
     norm_b = math.sqrt(sum(v * v for v in b.values()))
-    if norm_a == 0.0 or norm_b == 0.0:
-        return 0.0
     return dot / (norm_a * norm_b)
 
 
