@@ -21,6 +21,8 @@ def _cosine(a: dict[str, float], b: dict[str, float]) -> float:
     dot = sum(value * b.get(term, 0.0) for term, value in a.items())
     norm_a = math.sqrt(sum(v * v for v in a.values()))
     norm_b = math.sqrt(sum(v * v for v in b.values()))
+    if norm_a == 0.0 or norm_b == 0.0:
+        return 0.0
     return dot / (norm_a * norm_b)
 
 

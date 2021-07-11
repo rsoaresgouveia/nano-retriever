@@ -21,3 +21,8 @@ def test_len_reflects_documents():
 
 def test_empty_index_returns_no_results():
     assert Index().search("anything") == []
+
+
+def test_unknown_query_terms_do_not_crash():
+    # Regression: an all-unknown query used to divide by zero in cosine().
+    assert _sample().search("zzz qqq unknownword") == []
