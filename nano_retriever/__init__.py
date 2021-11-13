@@ -4,4 +4,4 @@ from .tokenizer import tokenize
 from .vectorizer import TfidfVectorizer
 
 __all__ = ["Document", "Index", "SearchResult", "tokenize", "TfidfVectorizer"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
